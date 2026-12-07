@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17212b">
+<meta name="description" content="RESTAURAN — restoran boshqaruv tizimi">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/restauran-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/restauran-icon.svg">
 <title>RESTAURAN — Boshqaruv tizimi</title>
 <style>
 :root{--dark:#17212b;--accent:#b6532d;--bg:#f4f6f8;--line:#e5e9ed;--muted:#73808b;--green:#16845b}
@@ -43,6 +48,9 @@ function addMenu(){let n=$('dishName').value.trim(),p=Number($('dishPrice').valu
 function stockPage(){return '<h1>Ombor</h1><div class="card"><table><tr><th>Mahsulot</th><th>Qoldiq</th><th>Birlik</th></tr>'+stock.map(x=>'<tr><td>'+x.name+'</td><td>'+x.qty+'</td><td>'+x.unit+'</td></tr>').join('')+'</table></div><div class="notice">Retseptlar asosida avtomatik mahsulot yechish keyingi bosqichda ulanadi.</div>'}
 function finance(){let p=orders.filter(o=>o.status==='To‘landi');return '<h1>Moliya</h1><div class="card"><div class="statlabel">Jami tushum</div><div class="stat">'+fmt(p.reduce((a,o)=>a+o.total,0))+'</div><p>To‘langan buyurtmalar: '+p.length+'</p>'+p.map(o=>'<div class="item">'+o.table+' · '+o.payment+'<b>'+fmt(o.total)+'</b></div>').join('')+'</div>'}
 function staff(){return '<h1>Xodimlar va rollar</h1><div class="card">'+Object.values(names).map(n=>'<div class="item">'+n+'<span class="pill">Ruxsatlar</span></div>').join('')+'</div><div class="notice">Haqiqiy loginlar, parollarni xavfsiz saqlash va faoliyat jurnali backend serverda yaratiladi.</div>'}
+</script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA offline cache:", err))); }
 </script>
 </body>
 </html>
