@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "RESTAURAN — Restoran boshqaruv tizimi",
+  "short_name": "RESTAURAN",
+  "description": "Restoran boshqaruv tizimi",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#17212b",
+  "icons": [
+    {"src":"./assets/restauran-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
